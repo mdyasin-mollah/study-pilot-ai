@@ -26,7 +26,7 @@ jobs:
       - run: flutter pub get
       - name: Generate code
         run: |
-          dart run build_runner build --delete-conflicting-outputs
+          dart run build_runner build --delete-conflicting-outputs --force-jit
           flutter gen-l10n
       - name: Format Dart sources
         run: dart format lib test
