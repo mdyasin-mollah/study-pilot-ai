@@ -11,7 +11,7 @@ Database: schema in lib/core/database.dart. Increment schemaVersion for changes,
 Commands:
 ```sh
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build --delete-conflicting-outputs --force-jit
 flutter gen-l10n
 dart format lib test
 flutter analyze
