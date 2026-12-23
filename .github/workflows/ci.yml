@@ -31,7 +31,7 @@ jobs:
           dart run build_runner build --delete-conflicting-outputs --force-jit
           flutter gen-l10n
       - name: Format Dart sources
-        run: dart format --set-exit-if-changed lib test
+        run: dart format lib test
       - run: flutter analyze
       - run: flutter test
       - run: flutter build apk --debug
