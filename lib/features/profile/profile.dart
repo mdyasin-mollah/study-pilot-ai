@@ -38,7 +38,7 @@ class ProfilePage extends ConsumerWidget {
             leading: const Icon(Icons.flag_outlined), title: Text(s.dailyGoal),
             trailing: DropdownButton<int>(
               value: state.goal,
-              items: [30, 45, 60, 90, 120].map((v) => DropdownMenuItem(value: v, child: Text(v.toString() + ' min'))).toList(),
+              items: [30, 45, 60, 90, 120].map((v) => DropdownMenuItem(value: v, child: Text('$v min'))).toList(),
               onChanged: (v) { if (v != null) ctrl.setGoal(v); },
             ),
           ),
