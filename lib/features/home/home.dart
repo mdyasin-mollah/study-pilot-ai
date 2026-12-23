@@ -27,7 +27,7 @@ class HomePage extends ConsumerWidget {
         Card(child: ListTile(
           leading: Icon(Icons.flag_outlined, color: theme.colorScheme.primary),
           title: Text(s.dailyGoal),
-          subtitle: Text(settings.goal.toString() + ' min'),
+          subtitle: Text('${settings.goal} min'),
           trailing: IconButton(onPressed: () => context.go('/profile'), icon: const Icon(Icons.tune)),
         )),
         const SizedBox(height: 16),
