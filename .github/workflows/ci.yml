@@ -22,14 +22,16 @@ jobs:
           channel: stable
           cache: true
       - name: Generate Android project
-        run: flutter create --platforms=android --org com.studypilot --project-name study_pilot_ai .
+        run: |
+          flutter create --platforms=android --org com.studypilot --project-name study_pilot_ai .
+          rm -f test/widget_test.dart
       - run: flutter pub get
       - name: Generate code
         run: |
           dart run build_runner build --delete-conflicting-outputs --force-jit
           flutter gen-l10n
       - name: Format Dart sources
-        run: dart format lib test
+        run: dart format --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test
       - run: flutter build apk --debug
