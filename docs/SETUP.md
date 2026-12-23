@@ -5,7 +5,7 @@ Requirements: Flutter 3.38.5, Dart bundled with Flutter, Java 17 and Android SDK
 Commands:
 ```sh
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build --delete-conflicting-outputs --force-jit
 flutter gen-l10n
 dart format lib test
 flutter analyze
