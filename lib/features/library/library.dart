@@ -26,7 +26,7 @@ class LibraryPage extends ConsumerWidget {
             : Column(children: items.map((x) => Card(child: ListTile(
                 leading: const Icon(Icons.book_outlined), title: Text(x.name), subtitle: Text(s.savedLocally),
                 trailing: PopupMenuButton<String>(
-                  onSelected: (v) async { if (v == 'archive') await db.archiveSubject(x.id); if (v == 'delete') await db.deleteSubject(x.id); },
+                  onSelected: (v) async {\n                    if (v == 'archive') {\n                      await db.archiveSubject(x.id);\n                    }\n                    if (v == 'delete') {\n                      await db.deleteSubject(x.id);\n                    }\n                  },
                   itemBuilder: (_) => [PopupMenuItem(value: 'archive', child: Text(s.archive)), PopupMenuItem(value: 'delete', child: Text(s.delete))],
                 ),
               ))).toList()),
