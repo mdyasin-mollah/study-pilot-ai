@@ -35,7 +35,8 @@ class StudyPilotApp extends ConsumerWidget {
           decoration: BoxDecoration(
             gradient: moodColors.isGlass ? const LinearGradient(
               begin: Alignment.topLeft, end: Alignment.bottomRight,
-              colors: [Color(0xFF17233D), Color(0xFF10172A), Color(0xFF29385A)],
+              colors: [Color(0xFF14213D), Color(0xFF365B91), Color(0xFF76518F), Color(0xFF1C6F83)],
+              stops: [0, .36, .72, 1],
             ) : null,
             color: moodColors.isGlass ? null : moodColors.background,
           ),
