@@ -1,15 +1,14 @@
 # StudyPilot AI
 
-A bilingual, offline-first study workspace built with Flutter for students.
+An offline-first, bilingual study workspace built with Flutter for Bangladeshi students.
 
-## Current features
+## Current foundation
 - English and Bangla interface.
-- Eight selectable colour themes with system/light/dark modes.
-- Responsive Material 3 navigation and animated screen transitions.
-- Local subjects and notes library.
-- Persistent flashcards with reveal, mastered and review-again states.
-- Study planner with due dates and completion tracking.
-- Local-first Drift SQLite database.
+- Four persistent study moods: Light, Dark, Comfort and Glass.
+- Material 3 components and animated mood transitions.
+- Local subjects, notes, flashcards and study planner.
+- 25-minute focus timer UI.
+- Drift SQLite storage for study content.
 
 ## Run locally
 1. Install Flutter stable and Android Studio.
@@ -21,6 +20,6 @@ A bilingual, offline-first study workspace built with Flutter for students.
 The CI workflow generates the Android platform folder on its runner, then analyzes, tests and builds a debug APK artifact.
 
 ## Product status
-This is an actively developed foundation, not yet a complete AI study product. PDF/OCR, secure cloud sync, AI tutor, generated learning materials, focus analytics, backup/restore and signed release packaging remain on the roadmap. No cloud AI capability is presented as live until a secure backend is configured.
+This is an active offline-first foundation. PDF/OCR import, lifecycle-safe focus sessions, analytics, encrypted backup/restore, Firebase authentication/sync and secure AI services are not yet complete. No cloud AI capability is presented as live until a secure backend is configured.
 
-See `docs/` for architecture, database, privacy, testing and release plans.
+See `docs/` for architecture, design system, database, privacy, testing and release plans.
