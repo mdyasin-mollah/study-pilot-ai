@@ -46,11 +46,22 @@ class LibraryPage extends ConsumerWidget {
                 leading: const Icon(Icons.book_outlined), title: Text(x.name), subtitle: Text(s.savedLocally),
                 trailing: PopupMenuButton<String>(
                   onSelected: (v) async {
-                    if (v == 'archive') {
-                      await db.archiveSubject(x.id);
-                    }
-                    if (v == 'delete') {
-                      await db.deleteSubject(x.id);
+                    if (!context.mounted) return;
+                    try {
+                      if (v == 'archive') {
+                        await db.archiveSubject(x.id);
+                      } else if (v == 'delete') {
+                        await db.deleteSubject(x.id);
+                      }
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(v == 'archive' ? s.archive : s.delete)),
+                      );
+                    } catch (error) {
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(error.toString())),
+                      );
                     }
                   },
                   itemBuilder: (_) => [PopupMenuItem(value: 'archive', child: Text(s.archive)), PopupMenuItem(value: 'delete', child: Text(s.delete))],
@@ -67,7 +78,22 @@ class LibraryPage extends ConsumerWidget {
             : Column(children: items.map((x) => GlassSurface(padding: EdgeInsets.zero, child: ListTile(
                 leading: const Icon(Icons.description_outlined), title: Text(x.title),
                 subtitle: Text(x.content, maxLines: 2, overflow: TextOverflow.ellipsis),
-                trailing: IconButton(onPressed: () => db.deleteNote(x.id), icon: const Icon(Icons.delete_outline)),
+                trailing: IconButton(
+                  onPressed: () async {
+                    if (!context.mounted) return;
+                    try {
+                      await db.deleteNote(x.id);
+                      if (!context.mounted) return;
+                      ref.invalidate(notesProvider);
+                    } catch (error) {
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(error.toString())),
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.delete_outline),
+                ),
               ))).toList()),
         ),
       ]),
@@ -85,8 +111,22 @@ class LibraryPage extends ConsumerWidget {
       ],
     ));
     c.dispose();
+    if (!context.mounted) return;
     if (name == null || name.trim().isEmpty) { return; }
-    await ref.read(databaseProvider).createSubject(id: const Uuid().v4(), name: name, colorValue: 0xFF5146E5);
+    try {
+      await ref.read(databaseProvider).createSubject(
+        id: const Uuid().v4(),
+        name: name,
+        colorValue: 0xFF5146E5,
+      );
+      if (!context.mounted) return;
+      ref.invalidate(subjectsProvider);
+    } catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error.toString())),
+      );
+    }
   }
   Future<void> _noteDialog(BuildContext context, WidgetRef ref) async {
     final s = AppLocalizations.of(context)!;
@@ -111,6 +151,7 @@ class LibraryPage extends ConsumerWidget {
     ));
     title.dispose();
     body.dispose();
+    if (!context.mounted) return;
     if (result == null || result.$1.isEmpty || result.$2.isEmpty) { return; }
     try {
       await ref.read(databaseProvider).createNote(id: const Uuid().v4(), title: result.$1, content: result.$2);
