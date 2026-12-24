@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -23,6 +24,8 @@ class PlannerPage extends ConsumerWidget {
             const SizedBox(height: 5),
             Text('Turn your next study session into one clear, doable step.', style: theme.textTheme.bodyMedium),
             const SizedBox(height: 19),
+            const _FocusTimer(),
+            const SizedBox(height: 16),
             Container(padding: const EdgeInsets.all(20), decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF16A889), Color(0xFF8BD8B5)]), borderRadius: BorderRadius.circular(25)), child: Row(children: [
               const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('YOUR STUDY PLAN', style: TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
@@ -82,4 +85,80 @@ class PlannerPage extends ConsumerWidget {
     await ref.read(databaseProvider).createTask(id: const Uuid().v4(), title: result.$1, dueAt: result.$2);
   }
   static String _dateLabel(DateTime value) => value.day.toString().padLeft(2, '0') + '/' + value.month.toString().padLeft(2, '0') + '/' + value.year.toString();
+}
+
+
+class _FocusTimer extends StatefulWidget {
+  const _FocusTimer();
+  @override
+  State<_FocusTimer> createState() => _FocusTimerState();
+}
+
+class _FocusTimerState extends State<_FocusTimer> {
+  static const _sessionLength = 25 * 60;
+  int _remaining = _sessionLength;
+  Timer? _timer;
+  bool get _running => _timer?.isActive ?? false;
+
+  void _toggle() {
+    if (_running) {
+      _timer?.cancel();
+      setState(() {});
+      return;
+    }
+    if (_remaining == 0) _remaining = _sessionLength;
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_remaining <= 1) {
+        timer.cancel();
+        setState(() => _remaining = 0);
+      } else {
+        setState(() => _remaining--);
+      }
+    });
+    setState(() {});
+  }
+
+  void _reset() {
+    _timer?.cancel();
+    setState(() => _remaining = _sessionLength);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final minutes = (_remaining ~/ 60).toString().padLeft(2, '0');
+    final seconds = (_remaining % 60).toString().padLeft(2, '0');
+    final progress = 1 - (_remaining / _sessionLength);
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(17),
+      decoration: BoxDecoration(
+        color: theme.cardTheme.color,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: theme.dividerColor),
+      ),
+      child: Row(children: [
+        SizedBox(
+          width: 66,
+          height: 66,
+          child: Stack(alignment: Alignment.center, children: [
+            CircularProgressIndicator(value: progress, strokeWidth: 5, backgroundColor: theme.colorScheme.primary.withValues(alpha: .12)),
+            Text('$minutes:$seconds', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900, fontFeatures: [FontFeature.tabularFigures()])),
+          ]),
+        ),
+        const SizedBox(width: 14),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Focus session', style: theme.textTheme.titleMedium),
+          Text(_remaining == 0 ? 'Session complete — nice work!' : 'A calm 25-minute focus block', style: theme.textTheme.bodySmall),
+        ])),
+        IconButton.filledTonal(onPressed: _toggle, icon: Icon(_running ? Icons.pause_rounded : Icons.play_arrow_rounded)),
+        IconButton(onPressed: _reset, icon: const Icon(Icons.refresh_rounded)),
+      ]),
+    );
+  }
 }
