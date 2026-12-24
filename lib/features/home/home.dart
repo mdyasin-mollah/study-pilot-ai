@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
+import '../../core/widgets/glass_surface.dart';
 import '../../l10n/app_localizations.dart';
 import '../settings/settings.dart';
 
