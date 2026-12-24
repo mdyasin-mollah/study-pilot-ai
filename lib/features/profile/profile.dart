@@ -40,7 +40,7 @@ class ProfilePage extends ConsumerWidget {
         const SizedBox(height: 26),
         _SectionTitle(title: s.moodTitle, subtitle: s.moodSubtitle),
         const SizedBox(height: 13),
-        Card(child: Padding(padding: const EdgeInsets.all(17), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        GlassSurface(padding: const EdgeInsets.all(17), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(s.moodTitle, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 14),
           GridView.builder(
@@ -72,7 +72,7 @@ class ProfilePage extends ConsumerWidget {
             },
           ),
 
-        ]))),
+        ])),
         const SizedBox(height: 24),
         _SectionTitle(title: s.settings, subtitle: 'Your learning preferences'),
         const SizedBox(height: 12),
@@ -86,7 +86,7 @@ class ProfilePage extends ConsumerWidget {
         const SizedBox(height: 10),
         const _ReminderControls(),
         const SizedBox(height: 12),
-        Card(child: Column(children: [
+        GlassSurface(padding: EdgeInsets.zero, child: Column(children: [
           ListTile(leading: const _IconTile(icon: Icons.translate_rounded), title: Text(s.language), trailing: DropdownButton<String>(
             value: state.language,
             underline: const SizedBox.shrink(),
