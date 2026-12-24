@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/notification_service.dart';
+import '../../core/widgets/glass_surface.dart';
 import '../settings/settings.dart';
 
 class ProfilePage extends ConsumerWidget {
@@ -72,6 +76,16 @@ class ProfilePage extends ConsumerWidget {
         const SizedBox(height: 24),
         _SectionTitle(title: s.settings, subtitle: 'Your learning preferences'),
         const SizedBox(height: 12),
+        GlassSurface(padding: EdgeInsets.zero, child: ListTile(
+          leading: const Icon(Icons.account_circle_outlined),
+          title: Text(s.account),
+          subtitle: Text(s.notSignedIn),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => context.push('/account'),
+        )),
+        const SizedBox(height: 10),
+        const _ReminderControls(),
+        const SizedBox(height: 12),
         Card(child: Column(children: [
           ListTile(leading: const _IconTile(icon: Icons.translate_rounded), title: Text(s.language), trailing: DropdownButton<String>(
             value: state.language,
@@ -110,4 +124,68 @@ class _IconTile extends StatelessWidget {
   final IconData icon;
   @override
   Widget build(BuildContext context) => Container(width: 38, height: 38, decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary.withValues(alpha: .1), borderRadius: BorderRadius.circular(13)), child: Icon(icon, size: 19, color: Theme.of(context).colorScheme.primary));
+}
+
+
+class _ReminderControls extends StatefulWidget {
+  const _ReminderControls();
+  @override
+  State<_ReminderControls> createState() => _ReminderControlsState();
+}
+
+class _ReminderControlsState extends State<_ReminderControls> {
+  bool enabled = false;
+  bool loading = true;
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((prefs) {
+      if (mounted) setState(() { enabled = prefs.getBool('study_reminders_enabled') ?? false; loading = false; });
+    });
+  }
+
+  Future<void> change(bool value) async {
+    setState(() => loading = true);
+    try {
+      if (value) {
+        await NotificationService.enableDailyReminders();
+      } else {
+        await NotificationService.cancelStudyReminders();
+      }
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('study_reminders_enabled', value);
+      if (mounted) {
+        setState(() { enabled = value; loading = false; });
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(value ? AppLocalizations.of(context)!.remindersEnabled : AppLocalizations.of(context)!.remindersDisabled),
+        ));
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(() => loading = false);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.toString())));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppLocalizations.of(context)!;
+    return GlassSurface(padding: EdgeInsets.zero, child: Column(children: [
+      SwitchListTile(
+        secondary: const Icon(Icons.notifications_active_outlined),
+        title: Text(s.notifications),
+        subtitle: Text(s.enableReminders),
+        value: enabled,
+        onChanged: loading ? null : change,
+      ),
+      const Divider(height: 1),
+      ListTile(
+        leading: const Icon(Icons.notifications_none_rounded),
+        title: Text(s.testNotification),
+        trailing: const Icon(Icons.send_rounded),
+        onTap: () => NotificationService.showTestNotification(bangla: s.localeName == 'bn'),
+      ),
+    ]));
+  }
 }
