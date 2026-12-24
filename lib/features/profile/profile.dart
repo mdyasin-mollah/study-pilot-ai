@@ -63,7 +63,7 @@ class ProfilePage extends ConsumerWidget {
                     Expanded(child: Container(decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [color, color.withValues(alpha: .48)])))),
                     const SizedBox(height: 5),
                     Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      if (selected) Icon(Icons.check_circle_rounded, color: color, size: 12),
+                      if (selected) { Icon(Icons.check_circle_rounded, color: color, size: 12) },
                       Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700))),
                     ]),
                   ]),
