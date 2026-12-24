@@ -1,7 +1,7 @@
 name: Flutter CI
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main, "feat/**", "fix/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -21,9 +21,10 @@ jobs:
           flutter-version: "3.38.5"
           channel: stable
           cache: true
-      - name: Generate Android project
+      - name: Generate and configure Android project
         run: |
           flutter create --platforms=android --org com.studypilot --project-name study_pilot_ai .
+          python3 tool/configure_android.py
           rm -f test/widget_test.dart
       - run: flutter pub get
       - name: Generate code

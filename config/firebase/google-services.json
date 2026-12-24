@@ -1,0 +1,19 @@
+{
+  "project_info": {
+    "project_number": "97138201416",
+    "project_id": "studypilot-a",
+    "storage_bucket": "studypilot-a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:97138201416:android:4f1653aac13a72fb51197d",
+        "android_client_info": { "package_name": "com.studypilot.android" }
+      },
+      "oauth_client": [],
+      "api_key": [{ "current_key": "AIzaSyAvIBA-G2gY57xOZTCG7COAICfdWTUf3M0" }],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}

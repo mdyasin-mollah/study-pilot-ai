@@ -8,6 +8,7 @@ import '../features/library/library.dart';
 import '../features/practice/practice.dart';
 import '../features/planner/planner.dart';
 import '../features/profile/profile.dart';
+import '../features/account/account.dart';
 import 'shell.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
@@ -24,6 +25,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingPage()),
+      GoRoute(path: '/account', builder: (_, __) => const AccountPage()),
       StatefulShellRoute.indexedStack(
         builder: (_, __, shell) => AppShell(shell: shell),
         branches: [
