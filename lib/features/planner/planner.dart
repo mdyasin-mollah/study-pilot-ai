@@ -52,8 +52,8 @@ class PlannerPage extends ConsumerWidget {
                 FilledButton.icon(onPressed: () => _addTask(context, ref), icon: const Icon(Icons.add), label: const Text('Create a task')),
               ]))
             else
-              ...items.map((task) => Padding(padding: const EdgeInsets.only(bottom: 10), child: Container(
-                decoration: BoxDecoration(color: theme.cardTheme.color, borderRadius: BorderRadius.circular(19), border: Border.all(color: theme.dividerColor)),
+              ...items.map((task) => Padding(padding: const EdgeInsets.only(bottom: 10), child: GlassSurface(
+                padding: EdgeInsets.zero,
                 child: ListTile(
                   leading: Checkbox(value: task.completed, onChanged: (v) => db.setTaskCompleted(task.id, v ?? false)),
                   title: Text(task.title, style: TextStyle(fontWeight: FontWeight.w700, decoration: task.completed ? TextDecoration.lineThrough : null)),
