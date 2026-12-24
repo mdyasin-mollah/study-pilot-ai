@@ -18,6 +18,11 @@ if "isCoreLibraryDesugaringEnabled" not in text:
     )
 if "desugar_jdk_libs" not in text:
     text += '\ndependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") }\n'
+text = re.sub(
+    r'kotlinOptions\s*\{\s*jvmTarget\s*=\s*JavaVersion\.VERSION_17\.toString\(\)\s*\}',
+    'compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }',
+    text,
+)
 app_gradle.write_text(text)
 
 root_gradle = root / "android/build.gradle.kts"
