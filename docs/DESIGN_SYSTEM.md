@@ -1,8 +1,20 @@
-# Design System
+# StudyPilot AI Design System
 
-Visual direction: calm, modern study productivity with clear hierarchy, generous spacing, restrained indigo accents and minimal decoration.
+## Four study moods
 
-Light palette: #F6F7FB background, #FFFFFF surface, #5146E5 primary, #0D9488 secondary, #172033 text, #586477 muted, #E1E5EE border.
-Dark palette: #0E1424 background, #182135 surface, #202B42 elevated, #A49BFF accent, #F3F5FB text, #B4BED1 muted, #303B52 border.
+The old eight-colour palette system is removed. The app has exactly four persistent moods:
 
-Material 3. Cards use 20 px radius, buttons 14 px radius and 48 px minimum touch height. Spacing follows 4/8/12/16/24/32. Bengali ARB strings are supported without fixed-height text containers. Bundled Noto Sans Bengali and licensed Latin fonts remain a device-verification task.
+1. **Light** — bright, high-contrast surfaces and restrained indigo accents.
+2. **Dark** — OLED-friendly near-black background, elevated charcoal surfaces and soft cool accents.
+3. **Comfort** — warm paper/sepia surfaces and muted brown accents for long reading sessions.
+4. **Glass** — deep atmospheric gradient, translucent surfaces, fine glass-like borders and cool luminous accents.
+
+All moods share Material 3 components, consistent 22 px card radius, 16 px control radius, 4/8/12/16/24/32 spacing rhythm and accessible touch targets. Theme changes animate over 420 ms. Mood selection is stored in SharedPreferences.
+
+## Migration
+
+Existing users with a dark appearance preference are migrated to Dark; existing light/system users default to Light. The former palette preference is intentionally ignored because the eight-palette system has been retired. Language, daily goal, onboarding state and all Drift records are preserved.
+
+## Typography
+
+English and Bangla ARB resources are maintained separately. Bundled Noto Sans Bengali font assets and physical-device font verification remain a follow-up item; until then Android's Bengali fallback font is used.
