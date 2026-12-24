@@ -140,7 +140,12 @@ class _ReminderControlsState extends State<_ReminderControls> {
   void initState() {
     super.initState();
     SharedPreferences.getInstance().then((prefs) {
-      if (mounted) setState(() { enabled = prefs.getBool('study_reminders_enabled') ?? false; loading = false; });
+      if (mounted) {
+        setState(() {
+          enabled = prefs.getBool('study_reminders_enabled') ?? false;
+          loading = false;
+        });
+      }
     });
   }
 
