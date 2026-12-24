@@ -5,6 +5,7 @@ import '../l10n/app_localizations.dart';
 import '../features/settings/settings.dart';
 import 'router.dart';
 import 'theme.dart';
+
 class StudyPilotApp extends ConsumerWidget {
   const StudyPilotApp({super.key});
   @override
@@ -13,8 +14,8 @@ class StudyPilotApp extends ConsumerWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
+      theme: AppTheme.build(Brightness.light, settings.palette),
+      darkTheme: AppTheme.build(Brightness.dark, settings.palette),
       themeMode: settings.themeMode,
       locale: Locale(settings.language),
       supportedLocales: const [Locale('en'), Locale('bn')],

@@ -3,5 +3,8 @@ analyzer:
   exclude: ['**/*.g.dart']
 linter:
   rules:
-    prefer_const_constructors: true
     avoid_print: true
+    # These two style rules create noise in UI-heavy widget trees; correctness
+    # and the remaining Flutter lint set stay enabled.
+    prefer_const_constructors: false
+    prefer_interpolation_to_compose_strings: false

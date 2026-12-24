@@ -1,13 +1,26 @@
 # Progress
 
-Updated 2026-12-23.
+Updated 2026-12-24.
 
-Repository audit: confirmed only README.md existed on main; created isolated feat/phase-1-foundation branch.
+## Phase 1 — foundation
+- Flutter Material 3 app shell, five-tab navigation, onboarding, English/Bengali localization.
+- Drift SQLite storage for subjects and notes, local settings, dashboard, CI validation and debug APK artifact.
+- Phase 1 foundation merged into main.
 
-Phase 1 source added: Flutter app structure, Material 3 themes, stateful five-tab navigation, English/Bengali ARB, first-run onboarding, persistent settings, Drift SQLite subjects and notes, data-backed home dashboard, subject create/archive/delete, note create/delete, database tests and GitHub Actions CI.
+## Phase 2 — premium experience and offline study workflows
+- Reworked visual system with eight selectable colour palettes: Ocean, Aurora, Sunset, Mint, Rose, Midnight, Lavender and Citrus.
+- Added persistent palette selection and Auto/Light/Dark appearance modes.
+- Redesigned onboarding, dashboard, library, profile/settings and bottom navigation with gradients, softer surfaces, rounded geometry and subtle transitions.
+- Added local Drift flashcards with flip-to-reveal, mastered/review-again state and deletion.
+- Added local planner tasks with optional due dates, completion tracking and deletion.
+- Upgraded database schema to v2 with an upgrade migration preserving existing subject/note data.
+- Added persistence tests for flashcards and planner tasks.
 
-CI first exposed a Dart 3.10 build_runner AOT/build-hooks incompatibility. Added the documented --force-jit workaround; latest CI must confirm code generation, formatting, analysis, tests and APK build. Still pending: commit pubspec.lock and verify Bengali typography on Android 12.
+## Remaining product work
+- Document/PDF import, OCR and source reader/bookmarks.
+- Focus timer with lifecycle-safe session persistence and real study analytics.
+- Secure cloud sync/auth and backend AI tutor with citations, usage limits and consent controls.
+- Generated notes, MCQ quizzes, mock exams, export/backup/restore.
+- Accessibility audit, Android device verification, signed release build and Play Store preparation.
 
-Later: Phase 2 documents/PDF/OCR/backup; Phase 3 Supabase/auth/AI retrieval; Phase 4 generated materials/flashcards/quizzes/exams; Phase 5 planner/focus/sync; Phase 6 billing/security/release.
-
-No build or test is claimed until GitHub Actions actually reports results. This session has no local Flutter/Android SDK.
+No cloud AI or sync is advertised as available without backend credentials and security review. CI must pass before this branch is merged.

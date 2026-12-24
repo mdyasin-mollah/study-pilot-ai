@@ -1,45 +1,26 @@
 # StudyPilot AI
 
-**Learn. Practice. Master.**
+A bilingual, offline-first study workspace built with Flutter for students.
 
-An offline-first study workspace for Bangladeshi college and university students, HSC learners and admission candidates.
+## Current features
+- English and Bangla interface.
+- Eight selectable colour themes with system/light/dark modes.
+- Responsive Material 3 navigation and animated screen transitions.
+- Local subjects and notes library.
+- Persistent flashcards with reveal, mastered and review-again states.
+- Study planner with due dates and completion tracking.
+- Local-first Drift SQLite database.
 
-## Current implementation
+## Run locally
+1. Install Flutter stable and Android Studio.
+2. Run `flutter pub get`.
+3. Generate local database code: `dart run build_runner build --delete-conflicting-outputs`.
+4. Generate localization: `flutter gen-l10n`.
+5. Run: `flutter run`.
 
-Phase 1 foundation is on the feature branch `feat/phase-1-foundation`:
-- Flutter + Material 3 app shell with five state-preserving tabs
-- English and Bengali localization via ARB
-- First-run onboarding
-- Persistent language, theme and daily-goal preferences
-- Drift/SQLite local subjects and notes
-- Home dashboard based on real local records
-- Subject creation, archive and deletion; note creation and deletion
-- Database unit tests and GitHub Actions debug APK CI
+The CI workflow generates the Android platform folder on its runner, then analyzes, tests and builds a debug APK artifact.
 
-Practice and Planner tabs are intentionally labelled as in development. AI Tutor is not active until a secure backend is configured. No demo AI answers or invented study statistics are shown.
+## Product status
+This is an actively developed foundation, not yet a complete AI study product. PDF/OCR, secure cloud sync, AI tutor, generated learning materials, focus analytics, backup/restore and signed release packaging remain on the roadmap. No cloud AI capability is presented as live until a secure backend is configured.
 
-## Run
-
-```sh
-flutter pub get
-dart run build_runner build --delete-conflicting-outputs
-flutter gen-l10n
-flutter analyze
-flutter test
-flutter run
-```
-
-## CI and Android
-
-GitHub Actions generates the Android project in the runner, resolves packages, generates Drift/localization code, formats, analyzes, tests and builds a debug APK. Download the artifact from the successful workflow run.
-
-## Architecture and roadmap
-
-See [AGENTS.md](AGENTS.md) and the docs folder:
-- Product scope: [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md)
-- Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- Setup: [docs/SETUP.md](docs/SETUP.md)
-- Privacy: [docs/PRIVACY.md](docs/PRIVACY.md)
-- Progress and known limitations: [docs/PROGRESS.md](docs/PROGRESS.md), [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)
-
-Supabase, OCR, AI provider and signing credentials are intentionally not committed. Backend and AI features will be added only with server-side secrets, authorization, quotas and explicit document-upload consent.
+See `docs/` for architecture, database, privacy, testing and release plans.
