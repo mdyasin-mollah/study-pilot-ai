@@ -11,18 +11,17 @@ class ProfilePage extends ConsumerWidget {
     final s = AppLocalizations.of(context)!;
     final state = ref.watch(settingsProvider);
     final ctrl = ref.read(settingsProvider.notifier);
-    final palette = AppTheme.palette(state.palette);
     return Scaffold(
       appBar: AppBar(title: Text(s.profile), actions: [
-        Padding(padding: const EdgeInsets.only(right: 18), child: Icon(Icons.tune_rounded, color: palette.seed)),
+        Padding(padding: const EdgeInsets.only(right: 18), child: Icon(Icons.tune_rounded, color: Theme.of(context).colorScheme.primary)),
       ]),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 28), children: [
         Container(
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(30),
-            gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: palette.gradient),
-            boxShadow: [BoxShadow(color: palette.seed.withValues(alpha: .22), blurRadius: 28, offset: const Offset(0, 14))],
+            gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Theme.of(context).colorScheme.primary, Theme.of(context).colorScheme.secondary]),
+            boxShadow: [BoxShadow(color: Theme.of(context).colorScheme.primary.withValues(alpha: .22), blurRadius: 28, offset: const Offset(0, 14))],
           ),
           child: Row(children: [
             Container(width: 58, height: 58, decoration: BoxDecoration(color: Colors.white.withValues(alpha: .2), borderRadius: BorderRadius.circular(20)), child: const Icon(Icons.school_rounded, color: Colors.white, size: 30)),
@@ -35,31 +34,33 @@ class ProfilePage extends ConsumerWidget {
           ]),
         ),
         const SizedBox(height: 26),
-        _SectionTitle(title: 'Appearance', subtitle: 'Make your study space feel yours'),
+        _SectionTitle(title: s.moodTitle, subtitle: s.moodSubtitle),
         const SizedBox(height: 13),
         Card(child: Padding(padding: const EdgeInsets.all(17), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Color themes', style: Theme.of(context).textTheme.titleMedium),
+          Text(s.moodTitle, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 14),
           GridView.builder(
             shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
-            itemCount: AppTheme.palettes.length,
+            itemCount: StudyMood.values.length,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4, mainAxisSpacing: 12, crossAxisSpacing: 10, childAspectRatio: 1.08),
             itemBuilder: (context, index) {
-              final item = AppTheme.palettes[index];
-              final selected = item.id == state.palette;
-              return Semantics(label: item.name, selected: selected, button: true, child: InkWell(
+              final item = StudyMood.values[index];
+              final selected = item == state.mood;
+              final label = switch (item) { StudyMood.light => s.lightMood, StudyMood.dark => s.darkMood, StudyMood.comfort => s.comfortMood, StudyMood.glass => s.glassMood };
+              final color = switch (item) { StudyMood.light => const Color(0xFF536DFE), StudyMood.dark => const Color(0xFF9AAEFF), StudyMood.comfort => const Color(0xFF987044), StudyMood.glass => const Color(0xFF7F9EFF) };
+              return Semantics(label: label, selected: selected, button: true, child: InkWell(
                 borderRadius: BorderRadius.circular(17),
-                onTap: () => ctrl.setPalette(item.id),
+                onTap: () => ctrl.setMood(item),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 220),
                   padding: const EdgeInsets.all(5),
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(17), border: Border.all(color: selected ? item.seed : Theme.of(context).dividerColor, width: selected ? 2 : 1)),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(17), border: Border.all(color: selected ? color : Theme.of(context).dividerColor, width: selected ? 2 : 1)),
                   child: Column(children: [
-                    Expanded(child: Container(decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: item.gradient)))),
+                    Expanded(child: Container(decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [color, color.withValues(alpha: .48)])))),
                     const SizedBox(height: 5),
                     Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      if (selected) Icon(Icons.check_circle_rounded, color: item.seed, size: 12),
-                      Flexible(child: Text(item.name, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700))),
+                      if (selected) Icon(Icons.check_circle_rounded, color: color, size: 12),
+                      Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700))),
                     ]),
                   ]),
                 ),
@@ -67,18 +68,9 @@ class ProfilePage extends ConsumerWidget {
             },
           ),
           const SizedBox(height: 16),
-          Text('Appearance mode', style: Theme.of(context).textTheme.titleMedium),
+          Text(s.moodSubtitle, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 10),
-          SegmentedButton<ThemeMode>(
-            showSelectedIcon: false,
-            segments: const [
-              ButtonSegment(value: ThemeMode.system, icon: Icon(Icons.brightness_auto_rounded), label: Text('Auto')),
-              ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode_rounded), label: Text('Light')),
-              ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode_rounded), label: Text('Dark')),
-            ],
-            selected: {state.themeMode},
-            onSelectionChanged: (v) => ctrl.setTheme(v.first),
-          ),
+          Wrap(spacing: 8, runSpacing: 8, children: StudyMood.values.map((mood) { final label = switch (mood) { StudyMood.light => s.lightMood, StudyMood.dark => s.darkMood, StudyMood.comfort => s.comfortMood, StudyMood.glass => s.glassMood }; return ChoiceChip(avatar: Icon(switch (mood) { StudyMood.light => Icons.wb_sunny_rounded, StudyMood.dark => Icons.dark_mode_rounded, StudyMood.comfort => Icons.spa_rounded, StudyMood.glass => Icons.blur_on_rounded }, size: 17), label: Text(label), selected: state.mood == mood, onSelected: (_) => ctrl.setMood(mood)); }).toList()),
         ]))),
         const SizedBox(height: 24),
         _SectionTitle(title: s.settings, subtitle: 'Your learning preferences'),
