@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import '../../core/providers.dart';
+import '../../core/widgets/glass_surface.dart';
 
 class PracticePage extends ConsumerWidget {
   const PracticePage({super.key});
