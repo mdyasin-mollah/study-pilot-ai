@@ -3,28 +3,35 @@ import re
 import shutil
 
 root = Path(__file__).resolve().parents[1]
-gradle = root / "android/app/build.gradle.kts"
-text = gradle.read_text()
+app_gradle = root / "android/app/build.gradle.kts"
+text = app_gradle.read_text()
 text = re.sub(r'namespace\s*=\s*"[^"]+"', 'namespace = "com.studypilot.android"', text)
 text = re.sub(r'applicationId\s*=\s*"[^"]+"', 'applicationId = "com.studypilot.android"', text)
-gradle.write_text(text)
+if 'id("com.google.gms.google-services")' not in text:
+    text = text.replace('id("com.android.application")', 'id("com.android.application")\n    id("com.google.gms.google-services")')
+if 'firebase-bom' not in text:
+    text += '\n\ndependencies {\n    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))\n    implementation("com.google.firebase:firebase-analytics")\n}\n'
+app_gradle.write_text(text)
+
+settings = root / "android/settings.gradle.kts"
+settings_text = settings.read_text()
+if 'com.google.gms.google-services' not in settings_text:
+    settings_text = settings_text.replace(
+        'id("com.android.application")',
+        'id("com.android.application")\n    id("com.google.gms.google-services") version "4.6.0" apply false',
+    )
+settings.write_text(settings_text)
 
 source_root = root / "android/app/src/main/kotlin"
-old = source_root / "com/studypilot/study_pilot_ai"
-activity = old / "MainActivity.kt"
-if not activity.exists():
-    candidates = list(source_root.rglob("MainActivity.kt"))
-    if not candidates:
-        raise SystemExit("Generated MainActivity.kt was not found")
-    activity = candidates[0]
-content = activity.read_text().replace(
-    "package com.studypilot.study_pilot_ai",
-    "package com.studypilot.android",
-)
+candidates = list(source_root.rglob("MainActivity.kt"))
+if not candidates:
+    raise SystemExit("Generated MainActivity.kt was not found")
+activity = candidates[0]
+content = re.sub(r'^package .*$', 'package com.studypilot.android', activity.read_text(), count=1, flags=re.M)
 target = source_root / "com/studypilot/android"
 target.mkdir(parents=True, exist_ok=True)
 (target / "MainActivity.kt").write_text(content)
-if activity.parent != target:
+if activity != target / "MainActivity.kt":
     activity.unlink()
     for parent in [activity.parent, *activity.parent.parents]:
         if parent == source_root or source_root not in parent.parents:
