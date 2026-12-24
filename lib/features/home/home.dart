@@ -112,18 +112,38 @@ class _MetricCard extends StatelessWidget {
   final IconData icon;
   final Color tint;
   @override
-  Widget build(BuildContext context) => Container(padding: const EdgeInsets.all(17), decoration: BoxDecoration(color: Theme.of(context).cardTheme.color, borderRadius: BorderRadius.circular(23), border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: .7))), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    Container(width: 37, height: 37, decoration: BoxDecoration(color: tint.withValues(alpha: .13), borderRadius: BorderRadius.circular(13)), child: Icon(icon, color: tint, size: 19)),
-    const SizedBox(height: 13),
-    Text(value, style: Theme.of(context).textTheme.headlineMedium),
-    Text(label, style: Theme.of(context).textTheme.bodySmall),
-  ]));
+  Widget build(BuildContext context) => GlassSurface(
+    padding: const EdgeInsets.all(17),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Container(width: 37, height: 37, decoration: BoxDecoration(color: tint.withValues(alpha: .13), borderRadius: BorderRadius.circular(13)), child: Icon(icon, color: tint, size: 19)),
+      const SizedBox(height: 13),
+      Text(value, style: Theme.of(context).textTheme.headlineMedium),
+      Text(label, style: Theme.of(context).textTheme.bodySmall),
+    ]),
+  );
 }
 class _QuickAction extends StatelessWidget {
   const _QuickAction({required this.icon, required this.title, required this.color, required this.onTap});
-  final IconData icon; final String title; final Color color; final VoidCallback onTap;
+  final IconData icon;
+  final String title;
+  final Color color;
+  final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => InkWell(onTap: onTap, borderRadius: BorderRadius.circular(20), child: Container(padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8), decoration: BoxDecoration(color: color.withValues(alpha: .1), borderRadius: BorderRadius.circular(20)), child: Column(children: [Icon(icon, color: color, size: 23), const SizedBox(height: 7), Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700))])));
+  Widget build(BuildContext context) => GlassSurface(
+    padding: EdgeInsets.zero,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(20),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+        child: Column(children: [
+          Icon(icon, color: color, size: 23),
+          const SizedBox(height: 7),
+          Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+        ]),
+      ),
+    ),
+  );
 }
 class _EmptyLibrary extends StatelessWidget {
   const _EmptyLibrary({required this.onTap, required this.title, required this.subtitle, required this.button});
