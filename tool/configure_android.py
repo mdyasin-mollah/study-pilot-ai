@@ -11,6 +11,13 @@ if 'id("com.google.gms.google-services")' not in text:
     text = text.replace('id("com.android.application")', 'id("com.android.application")\n    id("com.google.gms.google-services")')
 if 'firebase-bom' not in text:
     text += '\n\ndependencies {\n    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))\n    implementation("com.google.firebase:firebase-analytics")\n}\n'
+if "isCoreLibraryDesugaringEnabled" not in text:
+    text = text.replace(
+        "compileOptions {",
+        "compileOptions {\\n        isCoreLibraryDesugaringEnabled = true",
+    )
+if "desugar_jdk_libs" not in text:
+    text += '\\ndependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") }\\n'
 app_gradle.write_text(text)
 
 root_gradle = root / "android/build.gradle.kts"
