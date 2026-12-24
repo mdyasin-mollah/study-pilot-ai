@@ -21,9 +21,16 @@ class NotificationService {
     ));
   }
 
-  static Future<void> requestPermission() async {
+  static Future<bool> requestPermission() async {
     final platform = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
-    await platform?.requestNotificationsPermission();
+    return await platform?.requestNotificationsPermission() ?? false;
+  }
+
+  static Future<void> enableDailyReminders() async {
+    if (!await requestPermission()) {
+      throw StateError('Notification permission was not granted.');
+    }
+    await scheduleStudyReminders();
   }
 
   static Future<void> scheduleStudyReminders() async {
@@ -41,11 +48,7 @@ class NotificationService {
       _messages[day % _messages.length], RepeatInterval.daily, details,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
     );
-    await _plugin.periodicallyShow(
-      7302, 'A gentle study reminder 📖',
-      _messages[(day + 1) % _messages.length], RepeatInterval.daily, details,
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-    );
+    await _plugin.cancel(7302);
   }
 
   static Future<void> cancelStudyReminders() async {
