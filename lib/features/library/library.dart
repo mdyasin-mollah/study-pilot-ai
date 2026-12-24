@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import '../../core/providers.dart';
+import '../../core/widgets/glass_surface.dart';
 import '../../l10n/app_localizations.dart';
 class LibraryPage extends ConsumerWidget {
   const LibraryPage({super.key});
@@ -91,22 +92,29 @@ class LibraryPage extends ConsumerWidget {
     final s = AppLocalizations.of(context)!;
     final title = TextEditingController();
     final body = TextEditingController();
+    final formKey = GlobalKey<FormState>();
     final result = await showDialog<(String, String)>(context: context, builder: (ctx) => AlertDialog(
       title: Text(s.addNote),
-      content: SizedBox(width: 420, child: Column(mainAxisSize: MainAxisSize.min, children: [
-        TextField(controller: title, autofocus: true, maxLength: 160, decoration: InputDecoration(labelText: s.noteTitle)),
+      content: SizedBox(width: 420, child: Form(key: formKey, child: Column(mainAxisSize: MainAxisSize.min, children: [
+        TextFormField(controller: title, autofocus: true, maxLength: 160, validator: (v) => (v == null || v.trim().isEmpty) ? s.requiredField : null, decoration: InputDecoration(labelText: s.noteTitle)),
         const SizedBox(height: 10),
-        TextField(controller: body, minLines: 3, maxLines: 7, decoration: InputDecoration(labelText: s.noteContent)),
-      ])),
+        TextFormField(controller: body, minLines: 3, maxLines: 7, validator: (v) => (v == null || v.trim().isEmpty) ? s.requiredField : null, decoration: InputDecoration(labelText: s.noteContent)),
+      ]))),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx), child: Text(s.cancel)),
-        FilledButton(onPressed: () => Navigator.pop(ctx, (title.text.trim(), body.text.trim())), child: Text(s.save)),
+        FilledButton(onPressed: () { if (formKey.currentState?.validate() ?? false) Navigator.pop(ctx, (title.text.trim(), body.text.trim())); }, child: Text(s.save)),
       ],
     ));
     title.dispose();
     body.dispose();
     if (result == null || result.$1.isEmpty || result.$2.isEmpty) return;
-    await ref.read(databaseProvider).createNote(id: const Uuid().v4(), title: result.$1, content: result.$2);
+    try {
+      await ref.read(databaseProvider).createNote(id: const Uuid().v4(), title: result.$1, content: result.$2);
+      ref.invalidate(notesProvider);
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s.noteSaved)));
+    } catch (error) {
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${s.noteSaveFailed}: $error')));
+    }
   }
 }
 class _Heading extends StatelessWidget {
