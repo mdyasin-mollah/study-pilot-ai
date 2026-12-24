@@ -11,12 +11,14 @@ class StudyPilotApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
+    final theme = AppTheme.build(settings.mood);
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
-      theme: AppTheme.build(Brightness.light, settings.palette),
-      darkTheme: AppTheme.build(Brightness.dark, settings.palette),
-      themeMode: settings.themeMode,
+      theme: theme,
+      themeMode: ThemeMode.light,
+      themeAnimationDuration: const Duration(milliseconds: 420),
+      themeAnimationCurve: Curves.easeInOutCubic,
       locale: Locale(settings.language),
       supportedLocales: const [Locale('en'), Locale('bn')],
       localizationsDelegates: const [
@@ -25,6 +27,21 @@ class StudyPilotApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      builder: (context, child) {
+        final moodColors = theme.extension<MoodColors>()!;
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 420),
+          curve: Curves.easeInOutCubic,
+          decoration: BoxDecoration(
+            gradient: moodColors.isGlass ? const LinearGradient(
+              begin: Alignment.topLeft, end: Alignment.bottomRight,
+              colors: [Color(0xFF17233D), Color(0xFF10172A), Color(0xFF29385A)],
+            ) : null,
+            color: moodColors.isGlass ? null : moodColors.background,
+          ),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       routerConfig: ref.watch(routerProvider),
     );
   }
