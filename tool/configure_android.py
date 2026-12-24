@@ -14,10 +14,10 @@ if 'firebase-bom' not in text:
 if "isCoreLibraryDesugaringEnabled" not in text:
     text = text.replace(
         "compileOptions {",
-        "compileOptions {\\n        isCoreLibraryDesugaringEnabled = true",
+        "compileOptions {\n        isCoreLibraryDesugaringEnabled = true",
     )
 if "desugar_jdk_libs" not in text:
-    text += '\\ndependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") }\\n'
+    text += '\ndependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") }\n'
 app_gradle.write_text(text)
 
 root_gradle = root / "android/build.gradle.kts"
