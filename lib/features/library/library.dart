@@ -16,7 +16,25 @@ class LibraryPage extends ConsumerWidget {
         IconButton(tooltip: s.addSubject, onPressed: () => _subjectDialog(context, ref), icon: const Icon(Icons.create_new_folder_outlined)),
         IconButton(tooltip: s.addNote, onPressed: () => _noteDialog(context, ref), icon: const Icon(Icons.note_add_outlined)),
       ]),
-      body: ListView(padding: const EdgeInsets.all(20), children: [
+      body: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 28), children: [
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF5577F5), Color(0xFF69C8E8)]),
+            borderRadius: BorderRadius.circular(25),
+          ),
+          child: Row(children: [
+            const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('YOUR KNOWLEDGE SPACE', style: TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
+              SizedBox(height: 8),
+              Text('Keep everything\nin one place.', style: TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.w900, height: 1.15)),
+              SizedBox(height: 6),
+              Text('Subjects, notes and ideas — saved locally.', style: TextStyle(color: Colors.white70, fontSize: 11)),
+            ])),
+            const Icon(Icons.auto_stories_rounded, color: Colors.white, size: 44),
+          ]),
+        ),
+        const SizedBox(height: 22),
         _Heading(title: s.subjects, action: TextButton.icon(onPressed: () => _subjectDialog(context, ref), icon: const Icon(Icons.add), label: Text(s.addSubject))),
         subjects.when(
           loading: () => const LinearProgressIndicator(),
