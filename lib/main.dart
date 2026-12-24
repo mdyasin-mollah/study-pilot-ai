@@ -12,15 +12,12 @@ Future<void> main() async {
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
     FirebaseServices.initialized = true;
   } catch (error, stack) {
-    // Keep local-first study features available when Firebase Console setup
-    // or network services are unavailable. Auth UI will show the real state.
+    // Offline-first study screens remain usable if a cloud service is disabled.
     debugPrint('Firebase initialization failed: $error');
     debugPrintStack(stackTrace: stack);
   }
   try {
     await NotificationService.initialize();
-    await NotificationService.requestPermission();
-    await NotificationService.scheduleStudyReminders();
   } catch (error) {
     debugPrint('Notification setup failed: $error');
   }
