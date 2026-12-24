@@ -12,9 +12,7 @@ class AppShell extends StatelessWidget {
     final s = AppLocalizations.of(context)!;
     final isGlass = Theme.of(context).extension<MoodColors>()?.isGlass ?? false;
     return Scaffold(
-      // StatefulNavigationShell owns an IndexedStack of branch navigators.
-      // Keep it mounted: replacing it with AnimatedSwitcher can deactivate
-      // inherited dependents during route transitions on Android.
+      // Keep StatefulNavigationShell mounted; it owns persistent branch navigators.
       body: shell,
       bottomNavigationBar: SafeArea(
         top: false,
