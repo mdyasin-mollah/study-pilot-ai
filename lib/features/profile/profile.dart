@@ -12,7 +12,6 @@ class ProfilePage extends ConsumerWidget {
     final state = ref.watch(settingsProvider);
     final ctrl = ref.read(settingsProvider.notifier);
     final palette = AppTheme.palette(state.palette);
-    final dark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(title: Text(s.profile), actions: [
         Padding(padding: const EdgeInsets.only(right: 18), child: Icon(Icons.tune_rounded, color: palette.seed)),
