@@ -42,7 +42,7 @@ class LibraryPage extends ConsumerWidget {
           error: (_, __) => const Text('Could not load subjects.'),
           data: (items) => items.isEmpty
             ? _Empty(title: s.noSubjects, body: s.noSubjectsHint, button: s.addSubject, onTap: () => _subjectDialog(context, ref))
-            : Column(children: items.map((x) => Card(child: ListTile(
+            : Column(children: items.map((x) => GlassSurface(padding: EdgeInsets.zero, child: ListTile(
                 leading: const Icon(Icons.book_outlined), title: Text(x.name), subtitle: Text(s.savedLocally),
                 trailing: PopupMenuButton<String>(
                   onSelected: (v) async {
@@ -132,13 +132,12 @@ class _Empty extends StatelessWidget {
   final String title, body, button;
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => Card(child: Padding(
-    padding: const EdgeInsets.all(18),
+  Widget build(BuildContext context) => GlassSurface(
     child: Column(children: [
       Text(title, style: Theme.of(context).textTheme.titleMedium),
       Text(body, textAlign: TextAlign.center),
       const SizedBox(height: 10),
       FilledButton.tonalIcon(onPressed: onTap, icon: const Icon(Icons.add), label: Text(button)),
     ]),
-  ));
+  );
 }
