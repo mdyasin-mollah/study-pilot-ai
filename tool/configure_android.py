@@ -13,19 +13,16 @@ if 'firebase-bom' not in text:
     text += '\n\ndependencies {\n    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))\n    implementation("com.google.firebase:firebase-analytics")\n}\n'
 app_gradle.write_text(text)
 
-settings = root / "android/settings.gradle.kts"
-settings_text = settings.read_text()
-if 'com.google.gms.google-services' not in settings_text:
-    android_plugin = re.search(
-        r'(?m)^\\s*id\\("com\\.android\\.application"\\)\\s+version\\s+"[^"]+"\\s+apply false\\s*$',
-        settings_text,
-    )
-    if not android_plugin:
-        raise SystemExit("Could not find the versioned Android Gradle plugin in settings.gradle.kts")
-    settings_text = settings_text[:android_plugin.end()] + (
-        '\\n    id("com.google.gms.google-services") version "4.6.0" apply false'
-    ) + settings_text[android_plugin.end():]
-settings.write_text(settings_text)
+root_gradle = root / "android/build.gradle.kts"
+root_text = root_gradle.read_text()
+if "com.google.gms:google-services" not in root_text:
+    root_text = (
+        'buildscript {\\n'
+        '    repositories { google(); mavenCentral() }\\n'
+        '    dependencies { classpath("com.google.gms:google-services:4.6.0") }\\n'
+        '}\\n\\n'
+    ) + root_text
+root_gradle.write_text(root_text)
 
 source_root = root / "android/app/src/main/kotlin"
 candidates = list(source_root.rglob("MainActivity.kt"))
