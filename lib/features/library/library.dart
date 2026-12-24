@@ -64,7 +64,7 @@ class LibraryPage extends ConsumerWidget {
           error: (_, __) => const Text('Could not load notes.'),
           data: (items) => items.isEmpty
             ? _Empty(title: s.noNotes, body: s.noNotesHint, button: s.addNote, onTap: () => _noteDialog(context, ref))
-            : Column(children: items.map((x) => Card(child: ListTile(
+            : Column(children: items.map((x) => GlassSurface(padding: EdgeInsets.zero, child: ListTile(
                 leading: const Icon(Icons.description_outlined), title: Text(x.title),
                 subtitle: Text(x.content, maxLines: 2, overflow: TextOverflow.ellipsis),
                 trailing: IconButton(onPressed: () => db.deleteNote(x.id), icon: const Icon(Icons.delete_outline)),
