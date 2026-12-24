@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import '../../core/providers.dart';
+import '../../core/widgets/glass_surface.dart';
 
 class PlannerPage extends ConsumerWidget {
   const PlannerPage({super.key});
@@ -135,13 +136,8 @@ class _FocusTimerState extends State<_FocusTimer> {
     final seconds = (_remaining % 60).toString().padLeft(2, '0');
     final progress = 1 - (_remaining / _sessionLength);
     final theme = Theme.of(context);
-    return Container(
+    return GlassSurface(
       padding: const EdgeInsets.all(17),
-      decoration: BoxDecoration(
-        color: theme.cardTheme.color,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: theme.dividerColor),
-      ),
       child: Row(children: [
         SizedBox(
           width: 66,
