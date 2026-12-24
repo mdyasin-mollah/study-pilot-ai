@@ -31,6 +31,18 @@ if "com.google.gms:google-services" not in root_text:
     ) + root_text
 root_gradle.write_text(root_text)
 
+settings = root / "android/settings.gradle.kts"
+settings_text = settings.read_text()
+settings_text, kotlin_matches = re.subn(
+    r'(id\("org\.jetbrains\.kotlin\.android"\)\s+version\s+")[^"]+("\s+apply false)',
+    r'\g<1>2.4.21\g<2>',
+    settings_text,
+)
+if kotlin_matches != 1:
+    raise SystemExit("Could not update the generated Kotlin Android Gradle plugin version")
+settings.write_text(settings_text)
+
+
 source_root = root / "android/app/src/main/kotlin"
 candidates = list(source_root.rglob("MainActivity.kt"))
 if not candidates:
