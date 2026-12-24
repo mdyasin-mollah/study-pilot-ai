@@ -17,10 +17,10 @@ root_gradle = root / "android/build.gradle.kts"
 root_text = root_gradle.read_text()
 if "com.google.gms:google-services" not in root_text:
     root_text = (
-        'buildscript {\\n'
-        '    repositories { google(); mavenCentral() }\\n'
-        '    dependencies { classpath("com.google.gms:google-services:4.6.0") }\\n'
-        '}\\n\\n'
+        'buildscript {\n'
+        '    repositories { google(); mavenCentral() }\n'
+        '    dependencies { classpath("com.google.gms:google-services:4.6.0") }\n'
+        '}\n\n'
     ) + root_text
 root_gradle.write_text(root_text)
 
