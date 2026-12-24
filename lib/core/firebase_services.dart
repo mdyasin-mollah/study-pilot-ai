@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -30,7 +31,12 @@ class FirebaseServices {
     return result;
   }
 
+  static bool _googleInitialized = false;
   static Future<UserCredential> signInWithGoogle() async {
+    if (!_googleInitialized) {
+      await GoogleSignIn.instance.initialize();
+      _googleInitialized = true;
+    }
     final account = await GoogleSignIn.instance.authenticate();
     final token = account.authentication.idToken;
     if (token == null) {
@@ -55,14 +61,20 @@ class FirebaseServices {
 
   static Future<void> _saveProfile(User? user) async {
     if (user == null) return;
-    await firestore.collection('users').doc(user.uid).set({
+    try {
+      await firestore.collection('users').doc(user.uid).set({
       'uid': user.uid,
       'email': user.email,
       'displayName': user.displayName,
       'photoUrl': user.photoURL,
       'lastSeenAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
-    }, SetOptions(merge: true));
+      }, SetOptions(merge: true));
+    } on FirebaseException catch (error) {
+      // Authentication must not be rolled back because Firestore has not yet
+      // been created/enabled in the Firebase Console.
+      debugPrint('Firebase profile sync unavailable: ${error.code}');
+    }
   }
 
   static Future<TaskSnapshot> uploadUserFile({
