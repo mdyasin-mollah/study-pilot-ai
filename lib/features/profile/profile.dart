@@ -67,10 +67,7 @@ class ProfilePage extends ConsumerWidget {
               ));
             },
           ),
-          const SizedBox(height: 16),
-          Text(s.moodSubtitle, style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: 10),
-          Wrap(spacing: 8, runSpacing: 8, children: StudyMood.values.map((mood) { final label = switch (mood) { StudyMood.light => s.lightMood, StudyMood.dark => s.darkMood, StudyMood.comfort => s.comfortMood, StudyMood.glass => s.glassMood }; return ChoiceChip(avatar: Icon(switch (mood) { StudyMood.light => Icons.wb_sunny_rounded, StudyMood.dark => Icons.dark_mode_rounded, StudyMood.comfort => Icons.spa_rounded, StudyMood.glass => Icons.blur_on_rounded }, size: 17), label: Text(label), selected: state.mood == mood, onSelected: (_) => ctrl.setMood(mood)); }).toList()),
+
         ]))),
         const SizedBox(height: 24),
         _SectionTitle(title: s.settings, subtitle: 'Your learning preferences'),
