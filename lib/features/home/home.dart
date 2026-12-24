@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../app/theme.dart';
 import '../../core/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../settings/settings.dart';
@@ -19,27 +18,28 @@ class HomePage extends ConsumerWidget {
       ? (hour < 12 ? 'শুভ সকাল' : hour < 17 ? 'শুভ অপরাহ্ণ' : 'শুভ সন্ধ্যা')
       : (hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening');
     final theme = Theme.of(context);
-    final palette = AppTheme.palette(settings.palette);
+    final accent = theme.colorScheme.primary;
+    final gradient = [theme.colorScheme.primary, theme.colorScheme.secondary];
     return Scaffold(
       appBar: AppBar(
         title: Row(children: [
-          Container(width: 34, height: 34, decoration: BoxDecoration(gradient: LinearGradient(colors: palette.gradient), borderRadius: BorderRadius.circular(11)), child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 19)),
+          Container(width: 34, height: 34, decoration: BoxDecoration(gradient: LinearGradient(colors: gradient), borderRadius: BorderRadius.circular(11)), child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 19)),
           const SizedBox(width: 10),
           Text(s.appTitle),
         ]),
         actions: [IconButton(onPressed: () => context.go('/profile'), icon: const Icon(Icons.account_circle_outlined))],
       ),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 6, 20, 28), children: [
-        Text(greeting, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700, color: palette.seed)),
+        Text(greeting, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700, color: accent)),
         const SizedBox(height: 5),
         Text(settings.language == 'bn' ? 'আজ কী শিখবে?' : 'Ready for a little progress?', style: theme.textTheme.headlineMedium),
         const SizedBox(height: 19),
-        _HeroGoal(goal: settings.goal, palette: palette, onTap: () => context.go('/profile')),
+        _HeroGoal(goal: settings.goal, seed: accent, gradient: gradient, onTap: () => context.go('/profile')),
         const SizedBox(height: 22),
         Row(children: [
-          Expanded(child: _MetricCard(label: s.subjects, icon: Icons.auto_stories_rounded, value: subjects.maybeWhen(data: (v) => v.length.toString(), orElse: () => '—'), tint: const Color(0xFF7189F8))),
+          Expanded(child: _MetricCard(label: s.subjects, icon: Icons.auto_stories_rounded, value: subjects.maybeWhen(data: (v) => v.length.toString(), orElse: () => '—'), tint: theme.colorScheme.primary)),
           const SizedBox(width: 12),
-          Expanded(child: _MetricCard(label: s.notes, icon: Icons.sticky_note_2_rounded, value: notes.maybeWhen(data: (v) => v.length.toString(), orElse: () => '—'), tint: const Color(0xFF35B99B))),
+          Expanded(child: _MetricCard(label: s.notes, icon: Icons.sticky_note_2_rounded, value: notes.maybeWhen(data: (v) => v.length.toString(), orElse: () => '—'), tint: theme.colorScheme.secondary)),
         ]),
         const SizedBox(height: 25),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -79,16 +79,17 @@ class HomePage extends ConsumerWidget {
 }
 
 class _HeroGoal extends StatelessWidget {
-  const _HeroGoal({required this.goal, required this.palette, required this.onTap});
+  const _HeroGoal({required this.goal, required this.seed, required this.gradient, required this.onTap});
   final int goal;
-  final StudyPalette palette;
+  final Color seed;
+  final List<Color> gradient;
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) => InkWell(
     onTap: onTap, borderRadius: BorderRadius.circular(28),
     child: Container(
       padding: const EdgeInsets.all(21),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(28), gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: palette.gradient), boxShadow: [BoxShadow(color: palette.seed.withValues(alpha: .22), blurRadius: 24, offset: const Offset(0, 12))]),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(28), gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: gradient), boxShadow: [BoxShadow(color: seed.withValues(alpha: .22), blurRadius: 24, offset: const Offset(0, 12))]),
       child: Row(children: [
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('YOUR DAILY INTENTION', style: TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.2)),
