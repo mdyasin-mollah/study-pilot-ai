@@ -148,7 +148,7 @@ class _FocusTimerState extends State<_FocusTimer> {
           height: 66,
           child: Stack(alignment: Alignment.center, children: [
             CircularProgressIndicator(value: progress, strokeWidth: 5, backgroundColor: theme.colorScheme.primary.withValues(alpha: .12)),
-            Text('$minutes:$seconds', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900, fontFeatures: [FontFeature.tabularFigures()])),
+            Text('$minutes:$seconds', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900)),
           ]),
         ),
         const SizedBox(width: 14),
