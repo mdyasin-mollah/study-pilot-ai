@@ -86,16 +86,32 @@ class _CardTileState extends State<_CardTile> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Material(color: theme.cardTheme.color, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22), side: BorderSide(color: theme.dividerColor)), child: InkWell(
-      borderRadius: BorderRadius.circular(22), onTap: () => setState(() => back = !back),
-      child: Padding(padding: const EdgeInsets.all(17), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [Text(back ? 'ANSWER' : 'QUESTION', style: TextStyle(color: theme.colorScheme.primary, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1)), const Spacer(), if (widget.mastered) const Icon(Icons.check_circle_rounded, color: Color(0xFF25A985)), PopupMenuButton<String>(onSelected: (_) => widget.onDelete(), itemBuilder: (_) => const [PopupMenuItem(value: 'delete', child: Text('Delete card'))])]),
-        const SizedBox(height: 12),
-        AnimatedSwitcher(duration: const Duration(milliseconds: 220), child: Text(back ? widget.back : widget.front, key: ValueKey(back), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
-        const SizedBox(height: 8),
-        Row(children: [Text('Tap to flip', style: theme.textTheme.bodySmall), const Spacer(), TextButton(onPressed: () => widget.onMastered(!widget.mastered), child: Text(widget.mastered ? 'Review again' : 'I know this'))]),
-      ])),
-    ));
+    return GlassSurface(
+      padding: EdgeInsets.zero,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(22),
+        onTap: () => setState(() => back = !back),
+        child: Padding(
+          padding: const EdgeInsets.all(17),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Text(back ? 'ANSWER' : 'QUESTION', style: TextStyle(color: theme.colorScheme.primary, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1)),
+              const Spacer(),
+              if (widget.mastered) const Icon(Icons.check_circle_rounded, color: Color(0xFF25A985)),
+              PopupMenuButton<String>(onSelected: (_) => widget.onDelete(), itemBuilder: (_) => const [PopupMenuItem(value: 'delete', child: Text('Delete card'))]),
+            ]),
+            const SizedBox(height: 12),
+            AnimatedSwitcher(duration: const Duration(milliseconds: 220), child: Text(back ? widget.back : widget.front, key: ValueKey(back), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
+            const SizedBox(height: 8),
+            Row(children: [
+              Text('Tap to flip', style: theme.textTheme.bodySmall),
+              const Spacer(),
+              TextButton(onPressed: () => widget.onMastered(!widget.mastered), child: Text(widget.mastered ? 'Review again' : 'I know this')),
+            ]),
+          ]),
+        ),
+      ),
+    );
   }
 }
 class _Stat extends StatelessWidget {
