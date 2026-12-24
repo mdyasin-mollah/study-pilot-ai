@@ -85,7 +85,7 @@ class LibraryPage extends ConsumerWidget {
       ],
     ));
     c.dispose();
-    if (name == null || name.trim().isEmpty) return;
+    if (name == null || name.trim().isEmpty) { return; }
     await ref.read(databaseProvider).createSubject(id: const Uuid().v4(), name: name, colorValue: 0xFF5146E5);
   }
   Future<void> _noteDialog(BuildContext context, WidgetRef ref) async {
@@ -102,18 +102,26 @@ class LibraryPage extends ConsumerWidget {
       ]))),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx), child: Text(s.cancel)),
-        FilledButton(onPressed: () { if (formKey.currentState?.validate() ?? false) Navigator.pop(ctx, (title.text.trim(), body.text.trim())); }, child: Text(s.save)),
+        FilledButton(onPressed: () {
+          if (formKey.currentState?.validate() ?? false) {
+            Navigator.pop(ctx, (title.text.trim(), body.text.trim()));
+          }
+        }, child: Text(s.save)),
       ],
     ));
     title.dispose();
     body.dispose();
-    if (result == null || result.$1.isEmpty || result.$2.isEmpty) return;
+    if (result == null || result.$1.isEmpty || result.$2.isEmpty) { return; }
     try {
       await ref.read(databaseProvider).createNote(id: const Uuid().v4(), title: result.$1, content: result.$2);
       ref.invalidate(notesProvider);
-      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s.noteSaved)));
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s.noteSaved)));
+      }
     } catch (error) {
-      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${s.noteSaveFailed}: $error')));
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${s.noteSaveFailed}: $error')));
+      }
     }
   }
 }
