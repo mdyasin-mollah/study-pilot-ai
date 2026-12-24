@@ -1,7 +1,7 @@
 name: study_pilot_ai
 description: Offline-first study workspace.
 publish_to: none
-version: 0.1.0+1
+version: 0.2.0+2
 environment:
   sdk: '>=3.5.0 <4.0.0'
 dependencies:
