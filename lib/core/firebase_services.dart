@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -67,10 +69,7 @@ class FirebaseServices {
     required String uid,
     required String path,
     required String localFilePath,
-  }) => storage.ref('users/$uid/$path').putFile(
-        // Import dart:io at call site through this helper's platform boundary.
-        throw UnsupportedError('Use uploadUserBytes for cross-platform uploads.'),
-      );
+  }) => storage.ref('users/$uid/$path').putFile(File(localFilePath));
 
   static Future<TaskSnapshot> uploadUserBytes({
     required String uid,
